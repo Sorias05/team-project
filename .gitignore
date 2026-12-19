@@ -1,0 +1,48 @@
+# Releases, archives and temporary logs
+/build/
+/builds/
+*.zip
+*.7z
+*.tar.gz
+*.log
+
+# Cache and artifacts of Unity
+project/[Ll]ibrary/
+project/[Tt]emp/
+project/[Oo]bj/
+project/[Bb]uild/
+project/[Bb]uilds/
+project/[Ll]ogs/
+project/[Uu]ser[Ss]ettings/
+project/[Mm]emoryCaptures/
+project/[Rr]ecordings/
+
+# Local packages and files IDE (VS / Rider / VS Code)
+project/Assets/Plugins/Editor/JetBrains*
+project/*.csproj
+project/*.unityproj
+project/*.sln
+project/*.suo
+project/*.tmp
+project/*.user
+project/*.userprefs
+project/*.pidb
+project/*.booproj
+project/*.svd
+project/*.pdb
+project/*.mdb
+project/*.opendb
+project/*.VC.db
+project/sysinfo.txt
+project/ExportedObj/
+project/.vs/
+project/.vscode/
+project/.idea/
+project/DerivedDataCache/
+
+# System garbage (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*

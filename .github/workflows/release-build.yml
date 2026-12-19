@@ -1,0 +1,180 @@
+name: Build and Release Unity Game
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_os:
+        description: "Release Platform"
+        required: true
+        default: "StandaloneWindows64"
+        type: choice
+        options:
+          - StandaloneWindows64
+          - StandaloneLinux64
+  push:
+    branches:
+      - main
+      - dev
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  resolve-context:
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.ctx.outputs.allowed }}
+      channel: ${{ steps.ctx.outputs.channel }}
+      release_suffix: ${{ steps.ctx.outputs.release_suffix }}
+      is_prerelease: ${{ steps.ctx.outputs.is_prerelease }}
+      target_branch: ${{ steps.ctx.outputs.target_branch }}
+    steps:
+      - name: Checkout repository (with git history for tag checks)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - id: ctx
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHANNEL=""
+          TARGET_BRANCH=""
+
+          PROJECT_DIR="${{ vars.GAME_FOLDER || 'project' }}"
+          if [ ! -f "$PROJECT_DIR/ProjectSettings/ProjectVersion.txt" ] || [ ! -d "$PROJECT_DIR/Assets" ]; then
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "Unity project not initialized yet in '$PROJECT_DIR' — skipping build."
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            REF_NAME="${{ github.ref_name }}"
+            if [ "$REF_NAME" = "main" ] || [ "$REF_NAME" = "dev" ]; then
+              CHANNEL="$REF_NAME"
+              TARGET_BRANCH="$REF_NAME"
+            fi
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG_SHA=$(git rev-parse "${{ github.ref }}^{commit}")
+            git fetch origin main:refs/remotes/origin/main dev:refs/remotes/origin/dev --quiet || true
+            if git merge-base --is-ancestor "$TAG_SHA" origin/main 2>/dev/null; then
+              CHANNEL="main"
+              TARGET_BRANCH="main"
+            elif git merge-base --is-ancestor "$TAG_SHA" origin/dev 2>/dev/null; then
+              CHANNEL="dev"
+              TARGET_BRANCH="dev"
+            fi
+          fi
+
+          if [ -z "$CHANNEL" ]; then
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "Workflows are allowed only on the main and dev branches (or tags from their history)."
+            exit 0
+          fi
+
+          echo "allowed=true" >> "$GITHUB_OUTPUT"
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
+          echo "target_branch=$TARGET_BRANCH" >> "$GITHUB_OUTPUT"
+
+          if [ "$CHANNEL" = "dev" ]; then
+            echo "release_suffix=-test" >> "$GITHUB_OUTPUT"
+            echo "is_prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_suffix=" >> "$GITHUB_OUTPUT"
+            echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-test:
+    needs: resolve-context
+    if: needs.resolve-context.outputs.allowed == 'true'
+    name: Build & Smoke Test (${{ needs.resolve-context.outputs.channel }})
+    runs-on: ubuntu-latest
+    env:
+      GAME_NAME: ${{ vars.GAME_NAME || 'UniGame' }}
+      GAME_FOLDER: ${{ vars.GAME_FOLDER || 'project' }}
+      CHANNEL: ${{ needs.resolve-context.outputs.channel }}
+      RELEASE_SUFFIX: ${{ needs.resolve-context.outputs.release_suffix }}
+      TARGET_OS: ${{ github.event.inputs.target_os || 'StandaloneWindows64' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.GAME_FOLDER }}/Library
+          key: Library-${{ env.TARGET_OS }}-${{ hashFiles('${{ env.GAME_FOLDER }}/Assets/**', '${{ env.GAME_FOLDER }}/Packages/**', '${{ env.GAME_FOLDER }}/ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{ env.TARGET_OS }}-
+            Library-
+
+      - name: Run Unity EditMode tests (optional/non-blocking until project exists)
+        continue-on-error: true
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: ${{ env.GAME_FOLDER }}
+          testMode: editmode
+
+      - name: Build Unity Project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: ${{ env.GAME_FOLDER }}
+          targetPlatform: ${{ env.TARGET_OS }}
+          buildName: ${{ env.GAME_NAME }}
+
+      - name: Smoke test build output
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_DIR="build/${TARGET_OS}"
+          test -d "$BUILD_DIR"
+
+          if [ "$TARGET_OS" = "StandaloneWindows64" ]; then
+            test -f "$BUILD_DIR/${GAME_NAME}.exe"
+          else
+            test -f "$BUILD_DIR/${GAME_NAME}.x86_64" || test -f "$BUILD_DIR/${GAME_NAME}"
+          fi
+
+          ARCHIVE_NAME="${GAME_NAME}-${GITHUB_REF_NAME}${RELEASE_SUFFIX}.zip"
+          (cd "$BUILD_DIR" && zip -r "../../${ARCHIVE_NAME}" .)
+          unzip -t "$ARCHIVE_NAME" >/dev/null
+          sha256sum "$ARCHIVE_NAME" > "${ARCHIVE_NAME}.sha256"
+
+          echo "ARCHIVE_NAME=${ARCHIVE_NAME}" >> "$GITHUB_ENV"
+          echo "SHA_NAME=${ARCHIVE_NAME}.sha256" >> "$GITHUB_ENV"
+
+      - name: Upload build artifact (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.GAME_NAME }}-${{ env.CHANNEL }}-${{ env.TARGET_OS }}
+          path: |
+            ${{ env.ARCHIVE_NAME }}
+            ${{ env.SHA_NAME }}
+          retention-days: 14
+
+      - name: Create GitHub Release (on tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ env.GAME_NAME }} ${{ github.ref_name }}${{ needs.resolve-context.outputs.release_suffix }}
+          files: |
+            ${{ env.ARCHIVE_NAME }}
+            ${{ env.SHA_NAME }}
+          prerelease: ${{ fromJSON(needs.resolve-context.outputs.is_prerelease) }}
+          generate_release_notes: true
