@@ -103,7 +103,7 @@ Once the Unity project is added, configure the following under **Settings → Se
 
 - **Variables:**
   - `GAME_NAME` - display/archive name for the game (defaults to `UniGame`).
-  - 'GAME_FOLDER' - game folder
+  - `GAME_FOLDER` - game folder
 - **Secrets** (for Unity Personal license activation):
   - `UNITY_EMAIL` - Unity account email.
   - `UNITY_PASSWORD` - Unity account password.
