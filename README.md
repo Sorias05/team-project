@@ -1,8 +1,16 @@
-# UniGame
+# Path of Shadows
 
-Desktop Unity game project.
+**Path of Shadows** is a puzzle-platformer in which all the gameplay mechanics are built around dynamic light and shadows.
 
-> **Note:** The project name (`UniGame`) is a temporary placeholder. You can update it anytime in **Settings → Secrets and variables → Actions → Variables → `GAME_NAME`** (for CI/CD artifacts and releases) and in Unity under **Project Settings → Player → Product Name**.
+The player constantly switches between two modes:
+
+**Director Mode** - controls the light source (a flashlight or a flame). By moving it, the player changes the shape and position of the shadows cast by walls, crates, and columns.
+
+**Performer Mode** - controls the shadow character. This shadow can only move through dark areas. If it enters the light, it instantly “vanishes” and returns to the checkpoint.
+
+The goal of each level is simple: create a safe path (“shadow bridge”) out of shadows and guide the character from point A to point B.
+
+<!-- > **Note:** The project name (`Path of Shadows`) is a temporary placeholder. You can update it anytime in **Settings → Secrets and variables → Actions → Variables → `GAME_NAME`** (for CI/CD artifacts and releases) and in Unity under **Project Settings → Player → Product Name**. -->
 
 ---
 
@@ -102,7 +110,7 @@ The automated pipeline lives in `.github/workflows/release-build.yml` and runs o
 Once the Unity project is added, configure the following under **Settings → Secrets and variables → Actions**:
 
 - **Variables:**
-  - `GAME_NAME` - display/archive name for the game (defaults to `UniGame`).
+  - `GAME_NAME` - display/archive name for the game.
   - `GAME_FOLDER` - game folder
 - **Secrets** (for Unity Personal license activation):
   - `UNITY_EMAIL` - Unity account email.

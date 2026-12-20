@@ -93,7 +93,7 @@ jobs:
     name: Build & Smoke Test (${{ needs.resolve-context.outputs.channel }})
     runs-on: ubuntu-latest
     env:
-      GAME_NAME: ${{ vars.GAME_NAME || 'UniGame' }}
+      GAME_NAME: ${{ vars.GAME_NAME || 'Path of Shadows' }}
       GAME_FOLDER: ${{ vars.GAME_FOLDER || 'project' }}
       CHANNEL: ${{ needs.resolve-context.outputs.channel }}
       RELEASE_SUFFIX: ${{ needs.resolve-context.outputs.release_suffix }}
