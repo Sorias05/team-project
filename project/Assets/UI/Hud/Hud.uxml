@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+    <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="mode-director" class="mode-panel for-director" picking-mode="Ignore">
+            <ui:VisualElement class="mode-panel__icon mode-panel__icon--director" picking-mode="Ignore" />
+            <ui:VisualElement picking-mode="Ignore">
+                <ui:Label text="Reżyser" class="mode-panel__name" picking-mode="Ignore" />
+                <ui:Label text="Sterujesz światłem · cień zamarł" class="mode-panel__description" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="mode-performer" class="mode-panel for-performer" picking-mode="Ignore">
+            <ui:VisualElement class="mode-panel__icon mode-panel__icon--performer" picking-mode="Ignore" />
+            <ui:VisualElement picking-mode="Ignore">
+                <ui:Label text="Wykonawca" class="mode-panel__name" picking-mode="Ignore" />
+                <ui:Label text="Prowadzisz cień · światło zamarło" class="mode-panel__description" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hints-director" class="hints for-director" picking-mode="Ignore">
+            <ui:VisualElement class="hints__panel" picking-mode="Ignore">
+                <ui:VisualElement class="hint" picking-mode="Ignore">
+                    <ui:Label text="A" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="D" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="ruch latarki" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint" picking-mode="Ignore">
+                    <ui:Label text="Tab" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="do Wykonawcy" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint hint--last" picking-mode="Ignore">
+                    <ui:Label text="R" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="punkt kontrolny" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hints-performer" class="hints for-performer" picking-mode="Ignore">
+            <ui:VisualElement class="hints__panel" picking-mode="Ignore">
+                <ui:VisualElement class="hint" picking-mode="Ignore">
+                    <ui:Label text="A" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="D" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="ruch" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint" picking-mode="Ignore">
+                    <ui:Label text="Space" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="skok" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint" picking-mode="Ignore">
+                    <ui:Label text="Tab" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="do Reżysera" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint hint--last" picking-mode="Ignore">
+                    <ui:Label text="R" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="punkt kontrolny" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
