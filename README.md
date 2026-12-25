@@ -19,8 +19,9 @@ The goal of each level is simple: create a safe path (“shadow bridge”) out o
 ```text
 .
 ├── .github/
-│   └── workflows/
-│       └── release-build.yml   # CI/CD
+│   └── workflows/              # CI/CD
+│       └── release-build.yml
+│       └── pr-check.yml
 ├── project/                    # Unity project root
 │   ├── Assets/
 │   ├── Packages/
