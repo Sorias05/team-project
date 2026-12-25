@@ -7,6 +7,8 @@
 *.log
 
 # Cache and artifacts of Unity
+artifacts/
+project/artifacts/
 project/[Ll]ibrary/
 project/[Tt]emp/
 project/[Oo]bj/

@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  checks: write
 
 jobs:
   resolve-context:
@@ -56,6 +57,12 @@ jobs:
             if [ "$REF_NAME" = "main" ] || [ "$REF_NAME" = "dev" ]; then
               CHANNEL="$REF_NAME"
               TARGET_BRANCH="$REF_NAME"
+            fi
+          elif [[ "${{ github.ref }}" == refs/heads/* ]]; then
+            BRANCH_NAME="${{ github.ref_name }}"
+            if [ "$BRANCH_NAME" = "main" ] || [ "$BRANCH_NAME" = "dev" ]; then
+              CHANNEL="$BRANCH_NAME"
+              TARGET_BRANCH="$BRANCH_NAME"
             fi
           elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
             TAG_SHA=$(git rev-parse "${{ github.ref }}^{commit}")
@@ -125,8 +132,19 @@ jobs:
           projectPath: ${{ env.GAME_FOLDER }}
           testMode: editmode
 
+      - name: Clean working tree before build
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d artifacts ]; then
+            docker run --rm -v "$PWD/artifacts:/work" alpine sh -c "rm -rf /work/*" 2>/dev/null || sudo rm -rf artifacts
+            rmdir artifacts 2>/dev/null || true
+          fi
+          git checkout -- "${{ env.GAME_FOLDER }}/Packages/manifest.json" "${{ env.GAME_FOLDER }}/Packages/packages-lock.json" 2>/dev/null || true
+          git status --short
+
       - name: Build Unity Project
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -135,6 +153,8 @@ jobs:
           projectPath: ${{ env.GAME_FOLDER }}
           targetPlatform: ${{ env.TARGET_OS }}
           buildName: ${{ env.GAME_NAME }}
+          unityVersion: 6000.7.1f1
+          containerRegistryImageVersion: 4
 
       - name: Smoke test build output
         shell: bash

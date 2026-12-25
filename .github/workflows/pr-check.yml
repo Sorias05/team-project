@@ -1,0 +1,84 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  validate-pr:
+    name: Validate PR (Jira & Unity hygiene)
+    runs-on: ubuntu-latest
+    env:
+      GAME_FOLDER: ${{ vars.GAME_FOLDER || 'project' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Jira key in branch name or PR title
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          # Пропускаємо перевірку Jira-ключа для релізних PR dev -> main
+          if [ "$HEAD_REF" = "dev" ] && [ "${{ github.base_ref }}" = "main" ]; then
+            echo "Release PR (dev -> main): Jira key check skipped."
+            exit 0
+          fi
+
+          if echo "$PR_TITLE $HEAD_REF" | grep -Eq 'TP-[0-9]+'; then
+            echo "Jira key found in PR title or branch name."
+          else
+            echo "::error::PR title or branch name must contain a Jira key (e.g. TP-10)."
+            exit 1
+          fi
+
+      - name: Check Unity .meta files hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          ASSETS_DIR="$GAME_FOLDER/Assets"
+          if [ ! -d "$ASSETS_DIR" ]; then
+            echo "No '$ASSETS_DIR' directory found yet — skipping .meta check."
+            exit 0
+          fi
+
+          ERRORS=0
+
+          while IFS= read -r -d '' item; do
+            if [ ! -e "${item}.meta" ]; then
+              echo "::error::Missing .meta file for: $item"
+              ERRORS=1
+            fi
+          done < <(find "$ASSETS_DIR" -mindepth 1 ! -name "*.meta" ! -name ".DS_Store" -print0)
+
+          while IFS= read -r -d '' meta; do
+            orig="${meta%.meta}"
+            if [ ! -e "$orig" ]; then
+              echo "::error::Orphan .meta file (target missing): $meta"
+              ERRORS=1
+            fi
+          done < <(find "$ASSETS_DIR" -mindepth 1 -name "*.meta" -print0)
+
+          if [ "$ERRORS" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All Unity .meta files are in sync."
+
+      - name: Validate JSON files in Packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          MANIFEST="$GAME_FOLDER/Packages/manifest.json"
+          if [ -f "$MANIFEST" ]; then
+            python3 -m json.tool "$MANIFEST" >/dev/null
+            echo "$MANIFEST is valid JSON."
+          else
+            echo "$MANIFEST not found — skipping JSON check."
+          fi
