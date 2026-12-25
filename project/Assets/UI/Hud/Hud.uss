@@ -1,0 +1,110 @@
+.hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-font-definition: var(--font-regular);
+    color: var(--color-text-soft);
+}
+
+.hud Label {
+    margin: 0;
+    padding: 0;
+}
+
+/* Aktualny tryb: lewy górny róg */
+.mode-panel {
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 16px 10px 12px;
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 12px;
+}
+
+.mode-panel__icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 12px;
+}
+
+.mode-panel__icon--director {
+    background-image: url("project://database/Assets/UI/Icons/mode-director.svg");
+}
+
+.mode-panel__icon--performer {
+    background-image: url("project://database/Assets/UI/Icons/mode-performer.svg");
+}
+
+.mode-panel__name {
+    font-size: 16px;
+    -unity-font-definition: var(--font-semibold);
+    color: var(--color-text);
+}
+
+.hud .mode-panel__name {
+    margin-bottom: 2px;
+}
+
+.mode-panel__description {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* Podpowiedzi klawiszy: dół ekranu */
+.hints {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.hints__panel {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 20px;
+    font-size: 14px;
+    background-color: var(--color-panel-strong);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 12px;
+}
+
+.hint {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 22px;
+}
+
+.hint--last {
+    margin-right: 0;
+}
+
+.hud .hint__key {
+    padding: 2px 7px;
+    margin-right: 4px;
+    font-size: 13px;
+    -unity-font-definition: var(--font-semibold);
+    color: var(--color-text);
+    background-color: var(--color-key);
+    border-width: 1px;
+    border-color: var(--color-key-border);
+    border-radius: 5px;
+}
+
+/* Widoczne są tylko elementy aktualnego trybu */
+.for-performer,
+.hud--performer .for-director {
+    display: none;
+}
+
+.hud--performer .for-performer {
+    display: flex;
+}
