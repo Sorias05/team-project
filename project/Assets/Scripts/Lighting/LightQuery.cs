@@ -10,6 +10,9 @@ namespace PathOfShadows
     {
         private const string ObstacleLayer = "Obstacle";
 
+        /// <summary>Warstwa przeszkód, które blokują światło.</summary>
+        public static int ObstacleMask => LayerMask.GetMask(ObstacleLayer);
+
         /// <summary>Czy na punkt pada choć jedno światło.</summary>
         public static bool IsPointLit(Vector2 point)
         {
@@ -36,7 +39,7 @@ namespace PathOfShadows
                 return false;
 
             // Przeszkoda między światłem a punktem rzuca na niego cień.
-            return !Physics2D.Linecast(source.Origin, point, LayerMask.GetMask(ObstacleLayer));
+            return !Physics2D.Linecast(source.Origin, point, ObstacleMask);
         }
     }
 }

@@ -12,6 +12,9 @@ namespace PathOfShadows
         [Tooltip("Koniec szyny. Nie może być dzieckiem latarki, bo jeździłby razem z nią.")]
         [SerializeField] private Transform railEnd;
 
+        // Latarka nie może zjechać z szyny, więc przed ścianą po prostu staje.
+        protected override bool SlidesAlongWalls => false;
+
         protected override Vector2 Constrain(Vector2 position)
         {
             Vector2 start = railStart.position;
