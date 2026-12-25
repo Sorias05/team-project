@@ -136,7 +136,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf artifacts
+          if [ -d artifacts ]; then
+            docker run --rm -v "$PWD/artifacts:/work" alpine sh -c "rm -rf /work/*" 2>/dev/null || sudo rm -rf artifacts
+            rmdir artifacts 2>/dev/null || true
+          fi
           git checkout -- "${{ env.GAME_FOLDER }}/Packages/manifest.json" "${{ env.GAME_FOLDER }}/Packages/packages-lock.json" 2>/dev/null || true
           git status --short
 
