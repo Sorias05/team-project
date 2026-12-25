@@ -16,12 +16,14 @@ project/[Ll]ogs/
 project/[Uu]ser[Ss]ettings/
 project/[Mm]emoryCaptures/
 project/[Rr]ecordings/
+project/.utmp/
 
 # Local packages and files IDE (VS / Rider / VS Code)
 project/Assets/Plugins/Editor/JetBrains*
 project/*.csproj
 project/*.unityproj
 project/*.sln
+project/*.slnx
 project/*.suo
 project/*.tmp
 project/*.user
@@ -46,3 +48,6 @@ ehthumbs.db
 Desktop.ini
 .DS_Store
 ._*
+
+# Local AI assistant files
+project/.claude/
