@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  checks: write
 
 jobs:
   resolve-context:
@@ -130,6 +131,14 @@ jobs:
         with:
           projectPath: ${{ env.GAME_FOLDER }}
           testMode: editmode
+
+      - name: Clean working tree before build
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf artifacts
+          git checkout -- "${{ env.GAME_FOLDER }}/Packages/manifest.json" "${{ env.GAME_FOLDER }}/Packages/packages-lock.json" 2>/dev/null || true
+          git status --short
 
       - name: Build Unity Project
         uses: game-ci/unity-builder@v4
