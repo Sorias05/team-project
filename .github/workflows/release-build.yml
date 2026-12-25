@@ -153,6 +153,7 @@ jobs:
           projectPath: ${{ env.GAME_FOLDER }}
           targetPlatform: ${{ env.TARGET_OS }}
           buildName: ${{ env.GAME_NAME }}
+          unityVersion: 6000.7.1f1
 
       - name: Smoke test build output
         shell: bash
