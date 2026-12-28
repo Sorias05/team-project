@@ -32,6 +32,12 @@ namespace PathOfShadows
         [Tooltip("Jak wysoko cień unosi się, gdy się rozpływa.")]
         [SerializeField, Min(0f)] private float deathRise = 0.6f;
 
+        [Tooltip("Cząsteczki, które unoszą się z cienia po śmierci.")]
+        [SerializeField] private ParticleSystem evaporateEffect;
+
+        [Tooltip("Czerwony okrąg wokół miejsca śmierci.")]
+        [SerializeField] private SpriteRenderer deathRing;
+
         private ShadowPlayerController controller;
         private GameModeManager modeManager;
         private SpriteRenderer[] renderers;
@@ -40,6 +46,9 @@ namespace PathOfShadows
 
         /// <summary>Czy cień już zginął.</summary>
         public bool IsDead { get; private set; }
+
+        /// <summary>Jaka część rozpływania się już minęła, od 0 do 1.</summary>
+        public float DeathProgress => IsDead ? Mathf.Clamp01(deathTimer / deathDuration) : 0f;
 
         /// <summary>Czy światło pada na choć jeden ze sprawdzanych punktów.</summary>
         public bool IsLit
@@ -99,15 +108,13 @@ namespace PathOfShadows
                 return;
 
             deathTimer += Time.deltaTime;
-            float progress = Mathf.Clamp01(deathTimer / deathDuration);
-            visualRoot.localPosition = Vector3.up * (deathRise * progress);
+            visualRoot.localPosition = Vector3.up * (deathRise * DeathProgress);
 
+            float alpha = 1f - DeathProgress;
             foreach (SpriteRenderer spriteRenderer in renderers)
-            {
-                Color color = spriteRenderer.color;
-                color.a = 1f - progress;
-                spriteRenderer.color = color;
-            }
+                SetAlpha(spriteRenderer, alpha);
+
+            SetAlpha(deathRing, alpha);
         }
 
         private void Die()
@@ -117,6 +124,16 @@ namespace PathOfShadows
 
             // Wyłączone sterowanie zatrzymuje też ciało postaci.
             controller.enabled = false;
+
+            evaporateEffect.Play();
+            deathRing.enabled = true;
+        }
+
+        private static void SetAlpha(SpriteRenderer spriteRenderer, float alpha)
+        {
+            Color color = spriteRenderer.color;
+            color.a = alpha;
+            spriteRenderer.color = color;
         }
 
         private bool IsSwitchBlocked(GameMode nextMode) =>
