@@ -1,11 +1,13 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace PathOfShadows
 {
     /// <summary>
     /// Mierzy czas poziomu i kończy go, gdy cień dotrze do wyjścia.
-    /// Po ukończeniu poziomu sterowanie jest wyłączone.
+    /// Po ukończeniu poziomu sterowanie jest wyłączone, a ekran ciemnieje i scena ładuje się od nowa.
     /// </summary>
     [RequireComponent(typeof(GameModeManager))]
     [RequireComponent(typeof(CheckpointManager))]
@@ -15,6 +17,13 @@ namespace PathOfShadows
     {
         [Tooltip("Nazwa pokazywana graczowi.")]
         [SerializeField] private string levelDisplayName = "Poziom 1";
+
+        [Header("Przejście")]
+        [Tooltip("Zasłona, która ściemnia ekran między scenami.")]
+        [SerializeField] private ScreenFader fader;
+
+        [Tooltip("Ile sekund po dotarciu do wyjścia ekran zaczyna ciemnieć.")]
+        [SerializeField, Min(0f)] private float loadDelay = 2f;
 
         /// <summary>Wywoływane raz, gdy cień dotrze do wyjścia.</summary>
         public event Action<LevelResult> LevelCompleted;
@@ -55,6 +64,13 @@ namespace PathOfShadows
 
             Debug.Log($"Poziom ukończony: {Result.LevelName}, czas {Result.TimeText}, śmierci: {Result.Deaths}");
             LevelCompleted?.Invoke(Result);
+            StartCoroutine(LeaveLevel());
+        }
+
+        private IEnumerator LeaveLevel()
+        {
+            yield return new WaitForSeconds(loadDelay);
+            fader.LoadScene(SceneManager.GetActiveScene().path);
         }
 
         // Po ukończeniu poziomu cień stoi i jest bezpieczny, a Tab, R i światła nie działają.
