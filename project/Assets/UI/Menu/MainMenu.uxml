@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="MainMenu.uss" />
+    <ui:VisualElement name="menu" class="menu">
+        <ui:Label text="PATH OF" class="menu__title" />
+        <ui:Label text="SHADOWS" class="menu__title" />
+        <ui:Label text="Światło jest twoim wrogiem. Cień — twoją drogą." class="menu__motto" />
+        <ui:VisualElement name="menu-main" class="menu__list">
+            <ui:Button name="menu-play" text="Graj" class="menu__item" />
+            <ui:Button name="menu-choose" text="Wybór poziomu" class="menu__item" />
+            <ui:Button name="menu-quit" text="Wyjście" class="menu__item" />
+        </ui:VisualElement>
+        <ui:VisualElement name="menu-levels" class="menu__list menu__list--hidden">
+            <ui:Button text="Poziom 1 · Pierwszy krok" class="menu__item menu__level" />
+            <ui:Button text="Poziom 2 · Most" class="menu__item menu__level" />
+            <ui:Button name="menu-back" text="Wróć" class="menu__item" />
+        </ui:VisualElement>
+        <ui:Label text="Enter — wybierz · ↑ / ↓ — nawigacja" class="menu__hint" />
+    </ui:VisualElement>
+</ui:UXML>

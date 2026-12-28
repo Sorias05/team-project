@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,7 +6,8 @@ namespace PathOfShadows
 {
     /// <summary>
     /// Mierzy czas poziomu i kończy go, gdy cień dotrze do wyjścia.
-    /// Po ukończeniu poziomu sterowanie jest wyłączone, a ekran ciemnieje i scena ładuje się od nowa.
+    /// Po ukończeniu poziomu sterowanie jest wyłączone. Stąd gra przechodzi do innych scen:
+    /// kolejność poziomów to kolejność na liście Scene List w Build Profiles.
     /// </summary>
     [RequireComponent(typeof(GameModeManager))]
     [RequireComponent(typeof(CheckpointManager))]
@@ -15,15 +15,13 @@ namespace PathOfShadows
     [DisallowMultipleComponent]
     public class LevelManager : MonoBehaviour
     {
+        private const string MenuScenePath = "Assets/Scenes/MainMenu.unity";
+
         [Tooltip("Nazwa pokazywana graczowi.")]
         [SerializeField] private string levelDisplayName = "Poziom 1";
 
-        [Header("Przejście")]
         [Tooltip("Zasłona, która ściemnia ekran między scenami.")]
         [SerializeField] private ScreenFader fader;
-
-        [Tooltip("Ile sekund po dotarciu do wyjścia ekran zaczyna ciemnieć.")]
-        [SerializeField, Min(0f)] private float loadDelay = 2f;
 
         /// <summary>Wywoływane raz, gdy cień dotrze do wyjścia.</summary>
         public event Action<LevelResult> LevelCompleted;
@@ -39,6 +37,19 @@ namespace PathOfShadows
 
         /// <summary>Czy cień dotarł już do wyjścia.</summary>
         public bool IsCompleted => Result != null;
+
+        /// <summary>Czy po tym poziomie jest następny.</summary>
+        public bool HasNextLevel => NextLevelIndex > 0;
+
+        // Scena spoza listy ma numer -1, więc nie ma następnego poziomu.
+        private static int NextLevelIndex
+        {
+            get
+            {
+                int index = SceneManager.GetActiveScene().buildIndex;
+                return index >= 0 && index + 1 < SceneManager.sceneCountInBuildSettings ? index + 1 : -1;
+            }
+        }
 
         private void Update()
         {
@@ -64,13 +75,27 @@ namespace PathOfShadows
 
             Debug.Log($"Poziom ukończony: {Result.LevelName}, czas {Result.TimeText}, śmierci: {Result.Deaths}");
             LevelCompleted?.Invoke(Result);
-            StartCoroutine(LeaveLevel());
         }
 
-        private IEnumerator LeaveLevel()
+        /// <summary>Ładuje następny poziom, a po ostatnim menu główne.</summary>
+        public void LoadNextLevel()
         {
-            yield return new WaitForSeconds(loadDelay);
+            if (HasNextLevel)
+                fader.LoadScene(SceneUtility.GetScenePathByBuildIndex(NextLevelIndex));
+            else
+                LoadMenu();
+        }
+
+        /// <summary>Zaczyna ten sam poziom od nowa.</summary>
+        public void RestartLevel()
+        {
             fader.LoadScene(SceneManager.GetActiveScene().path);
+        }
+
+        /// <summary>Wraca do menu głównego.</summary>
+        public void LoadMenu()
+        {
+            fader.LoadScene(MenuScenePath);
         }
 
         // Po ukończeniu poziomu cień stoi i jest bezpieczny, a Tab, R i światła nie działają.

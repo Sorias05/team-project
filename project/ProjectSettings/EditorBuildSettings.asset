@@ -6,7 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Sandbox.unity
-    guid: 0c8a8c856f3b31940990baad2c50c5f8
+    path: Assets/Scenes/MainMenu.unity
+    guid: d7db38ec11b5ea748bcb21c926789f4d
+  - enabled: 1
+    path: Assets/Scenes/Level_01.unity
+    guid: d7b848eeb18a90842b3df2236ada87dd
+  - enabled: 1
+    path: Assets/Scenes/Level_02.unity
+    guid: f4df697a8503a9449a3dc9710660e577
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

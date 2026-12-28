@@ -33,6 +33,7 @@ namespace PathOfShadows
             levelManager = modeManager.GetComponent<LevelManager>();
             checkpoints = modeManager.GetComponent<CheckpointManager>();
             checkpoints.DeathCountChanged += ShowDeaths;
+            levelManager.LevelCompleted += Hide;
         }
 
         private void OnDestroy()
@@ -42,6 +43,8 @@ namespace PathOfShadows
                 modeManager.ModeChanged -= ShowMode;
             if (checkpoints != null)
                 checkpoints.DeathCountChanged -= ShowDeaths;
+            if (levelManager != null)
+                levelManager.LevelCompleted -= Hide;
         }
 
         private void OnUIReload(PanelRenderer source, VisualElement root, int version)
@@ -57,6 +60,13 @@ namespace PathOfShadows
 
             ShowMode(modeManager.CurrentMode);
             ShowDeaths(checkpoints.DeathCount);
+        }
+
+        // Po ukończeniu poziomu klawisze nie działają, a wynik pokazuje osobny ekran.
+        private void Hide(LevelResult result)
+        {
+            if (hud != null)
+                hud.style.display = DisplayStyle.None;
         }
 
         private void ShowDeaths(int count)

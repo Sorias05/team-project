@@ -1,0 +1,70 @@
+.menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    padding-left: 120px;
+    padding-top: 148px;
+    align-items: flex-start;
+    -unity-font-definition: var(--font-regular);
+}
+
+.menu Label {
+    margin: 0;
+    padding: 0;
+}
+
+.menu .menu__title {
+    height: 72px;
+    font-size: 64px;
+    letter-spacing: 4px;
+    -unity-font-definition: var(--font-semibold);
+    -unity-text-align: middle-left;
+    color: var(--color-text);
+}
+
+.menu .menu__motto {
+    margin-top: 20px;
+    margin-bottom: 62px;
+    font-size: 18px;
+    color: var(--color-text-muted);
+}
+
+.menu__list {
+    align-items: flex-start;
+}
+
+.menu__list--hidden {
+    display: none;
+}
+
+/* Zaznaczoną pozycję wyróżnia jasny kolor i kreska po lewej */
+.menu .menu__item {
+    height: 36px;
+    margin: 0 0 16px 0;
+    padding: 0 0 0 32px;
+    font-size: 20px;
+    letter-spacing: 0.8px;
+    -unity-font-definition: var(--font-semibold);
+    -unity-text-align: middle-left;
+    color: var(--color-text-soft);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.menu .menu__item:focus {
+    color: #ffe3a3;
+    background-image: url("project://database/Assets/UI/Icons/menu-marker.svg");
+    background-size: 18px 2px;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+
+.menu .menu__hint {
+    position: absolute;
+    left: 120px;
+    bottom: 34px;
+    font-size: 13px;
+    color: #7d7a74;
+}
