@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Buttons.uss" />
+    <ui:Style src="Result.uss" />
+    <ui:VisualElement name="result" class="result">
+        <ui:VisualElement class="result__panel">
+            <ui:Label name="result-level" text="POZIOM" class="result__level" />
+            <ui:Label text="Poziom ukończony" class="result__title" />
+            <ui:VisualElement class="result__stats">
+                <ui:VisualElement class="result__stat">
+                    <ui:Label text="Czas" class="result__stat-name" />
+                    <ui:Label name="result-time" text="00:00" class="result__stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="result__stat">
+                    <ui:Label text="Śmierci" class="result__stat-name" />
+                    <ui:Label name="result-deaths" text="0" class="result__stat-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="result__stat result__stat--last">
+                    <ui:Label text="Punkty kontrolne" class="result__stat-name" />
+                    <ui:Label name="result-checkpoints" text="0 / 0" class="result__stat-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="result-next" text="Następny poziom" class="button button--primary" />
+            <ui:VisualElement class="result__row">
+                <ui:Button name="result-restart" text="Powtórz" class="button result__half result__half--left" />
+                <ui:Button name="result-menu" text="Do menu" class="button result__half" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,37 @@
+.pause {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    display: none;
+    background-color: rgba(10, 10, 14, 0.85);
+}
+
+.pause--visible {
+    display: flex;
+}
+
+.pause__panel {
+    width: 360px;
+    padding: 36px 44px 40px 44px;
+    background-color: #1b1c22;
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 18px;
+}
+
+.pause .pause__title {
+    margin: 0 0 24px 0;
+    padding: 0;
+    font-size: 36px;
+    -unity-font-definition: var(--font-semibold);
+    -unity-text-align: middle-center;
+    color: var(--color-text);
+}
+
+.unity-button.pause__button {
+    margin-bottom: 10px;
+}

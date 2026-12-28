@@ -15,6 +15,10 @@
                 <ui:Label text="Prowadzisz cień · światło zamarło" class="mode-panel__description" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="level-info" class="level-info" picking-mode="Ignore">
+            <ui:Label name="level-name" text="Poziom" class="level-info__name" picking-mode="Ignore" />
+            <ui:Label name="level-deaths" text="Śmierci: 0" class="level-info__deaths" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="hints-director" class="hints for-director" picking-mode="Ignore">
             <ui:VisualElement class="hints__panel" picking-mode="Ignore">
                 <ui:VisualElement class="hint" picking-mode="Ignore">
@@ -26,9 +30,13 @@
                     <ui:Label text="Tab" class="hint__key" picking-mode="Ignore" />
                     <ui:Label text="do Wykonawcy" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement class="hint hint--last" picking-mode="Ignore">
+                <ui:VisualElement class="hint" picking-mode="Ignore">
                     <ui:Label text="R" class="hint__key" picking-mode="Ignore" />
                     <ui:Label text="punkt kontrolny" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint hint--last" picking-mode="Ignore">
+                    <ui:Label text="Esc" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="pauza" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -47,9 +55,13 @@
                     <ui:Label text="Tab" class="hint__key" picking-mode="Ignore" />
                     <ui:Label text="do Reżysera" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement class="hint hint--last" picking-mode="Ignore">
+                <ui:VisualElement class="hint" picking-mode="Ignore">
                     <ui:Label text="R" class="hint__key" picking-mode="Ignore" />
                     <ui:Label text="punkt kontrolny" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hint hint--last" picking-mode="Ignore">
+                    <ui:Label text="Esc" class="hint__key" picking-mode="Ignore" />
+                    <ui:Label text="pauza" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
