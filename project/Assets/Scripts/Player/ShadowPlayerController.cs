@@ -67,6 +67,10 @@ namespace PathOfShadows
         {
             if (modeManager != null)
                 modeManager.ModeChanged -= OnModeChanged;
+
+            // Bez sterowania (na przykład po śmierci) postać zostaje w miejscu.
+            body.linearVelocity = Vector2.zero;
+            body.simulated = false;
         }
 
         private void Start()
