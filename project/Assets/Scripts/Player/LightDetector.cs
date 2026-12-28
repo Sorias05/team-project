@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace PathOfShadows
@@ -43,6 +44,9 @@ namespace PathOfShadows
         private SpriteRenderer[] renderers;
         private float litTimer;
         private float deathTimer;
+
+        /// <summary>Wywoływane w chwili śmierci cienia.</summary>
+        public event Action Died;
 
         /// <summary>Czy cień już zginął.</summary>
         public bool IsDead { get; private set; }
@@ -108,13 +112,19 @@ namespace PathOfShadows
                 return;
 
             deathTimer += Time.deltaTime;
-            visualRoot.localPosition = Vector3.up * (deathRise * DeathProgress);
+            UpdateVisual();
+        }
 
-            float alpha = 1f - DeathProgress;
-            foreach (SpriteRenderer spriteRenderer in renderers)
-                SetAlpha(spriteRenderer, alpha);
+        /// <summary>Przywraca cień do życia tam, gdzie teraz stoi.</summary>
+        public void Revive()
+        {
+            IsDead = false;
+            litTimer = 0f;
+            UpdateVisual();
 
-            SetAlpha(deathRing, alpha);
+            evaporateEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            deathRing.enabled = false;
+            controller.enabled = true;
         }
 
         private void Die()
@@ -127,6 +137,19 @@ namespace PathOfShadows
 
             evaporateEffect.Play();
             deathRing.enabled = true;
+            Died?.Invoke();
+        }
+
+        // Żywy cień ma postęp 0, więc wraca na miejsce i jest w pełni widoczny.
+        private void UpdateVisual()
+        {
+            visualRoot.localPosition = Vector3.up * (deathRise * DeathProgress);
+
+            float alpha = 1f - DeathProgress;
+            foreach (SpriteRenderer spriteRenderer in renderers)
+                SetAlpha(spriteRenderer, alpha);
+
+            SetAlpha(deathRing, alpha);
         }
 
         private static void SetAlpha(SpriteRenderer spriteRenderer, float alpha)

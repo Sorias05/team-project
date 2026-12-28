@@ -2128,6 +2128,7 @@ GameObject:
   - component: {fileID: 1436914108}
   - component: {fileID: 1436914107}
   - component: {fileID: 1436914106}
+  - component: {fileID: 1436914110}
   m_Layer: 0
   m_Name: Flame
   m_TagString: Untagged
@@ -2256,6 +2257,18 @@ Transform:
   - {fileID: 310808635}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1436914110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436914105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1257d5d21a0780146931a801ff415398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PathOfShadows::PathOfShadows.ResettableTransform
 --- !u!1 &1451768665
 GameObject:
   m_ObjectHideFlags: 0
@@ -2871,6 +2884,7 @@ GameObject:
   - component: {fileID: 1732408206}
   - component: {fileID: 1732408205}
   - component: {fileID: 1732408204}
+  - component: {fileID: 1732408208}
   m_Layer: 0
   m_Name: Lamp
   m_TagString: Untagged
@@ -3001,6 +3015,18 @@ Transform:
   - {fileID: 1528522414}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1732408208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732408203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1257d5d21a0780146931a801ff415398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PathOfShadows::PathOfShadows.ResettableTransform
 --- !u!1 &1742853231
 GameObject:
   m_ObjectHideFlags: 0

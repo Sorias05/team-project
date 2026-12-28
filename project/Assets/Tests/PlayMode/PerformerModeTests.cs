@@ -126,8 +126,11 @@ namespace PathOfShadows.Tests
 
             // Martwy cień nie reaguje na klawisze.
             Vector2 deathPosition = shadow.position;
-            yield return Hold(0.3f, Key.D, Key.Space);
+            Press(Key.D, Key.Space);
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(detector.IsDead, Is.True);
             Assert.That(shadow.position, Is.EqualTo(deathPosition));
+            Press();
         }
 
         [UnityTest]

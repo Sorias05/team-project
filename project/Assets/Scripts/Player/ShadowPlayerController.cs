@@ -61,6 +61,7 @@ namespace PathOfShadows
         private void OnEnable()
         {
             modeManager.ModeChanged += OnModeChanged;
+            OnModeChanged(modeManager.CurrentMode);
         }
 
         private void OnDisable()
@@ -75,6 +76,7 @@ namespace PathOfShadows
 
         private void Start()
         {
+            // Przy pierwszym OnEnable menedżer mógł jeszcze nie znać trybu początkowego.
             OnModeChanged(modeManager.CurrentMode);
         }
 
@@ -112,6 +114,16 @@ namespace PathOfShadows
 
             jumpBufferTimer -= Time.fixedDeltaTime;
             body.linearVelocity = velocity;
+        }
+
+        /// <summary>Przenosi cień w podane miejsce i zatrzymuje go.</summary>
+        public void PlaceAt(Vector2 position)
+        {
+            transform.position = position;
+            body.position = position;
+            body.linearVelocity = Vector2.zero;
+            coyoteTimer = 0f;
+            jumpBufferTimer = 0f;
         }
 
         private void UpdateGround(float verticalVelocity)
