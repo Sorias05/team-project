@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -26,11 +27,20 @@ namespace PathOfShadows
         private LightDetector detector;
         private IResettable[] resettables;
 
+        /// <summary>Wywoływane po każdej śmierci, z nową liczbą śmierci.</summary>
+        public event Action<int> DeathCountChanged;
+
         /// <summary>Ostatni aktywny punkt kontrolny.</summary>
         public Checkpoint Current { get; private set; }
 
         /// <summary>Ile razy cień zginął na tym poziomie.</summary>
         public int DeathCount { get; private set; }
+
+        /// <summary>Ile punktów kontrolnych aktywował gracz.</summary>
+        public int ReachedCount => usedCheckpoints.Count;
+
+        /// <summary>Ile punktów kontrolnych jest na poziomie.</summary>
+        public int TotalCount { get; private set; }
 
         private void Awake()
         {
@@ -39,6 +49,7 @@ namespace PathOfShadows
             // Postać jest prefabem, więc trzeba ją znaleźć na scenie.
             player = FindAnyObjectByType<ShadowPlayerController>();
             detector = player.GetComponent<LightDetector>();
+            TotalCount = FindObjectsByType<Checkpoint>().Length;
             resettables = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include)
                 .OfType<IResettable>()
                 .ToArray();
@@ -101,7 +112,7 @@ namespace PathOfShadows
         private void OnDied()
         {
             DeathCount++;
-            Debug.Log($"Cień zginął. Śmierci na tym poziomie: {DeathCount}");
+            DeathCountChanged?.Invoke(DeathCount);
         }
     }
 }

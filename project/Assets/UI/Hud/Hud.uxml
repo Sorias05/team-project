@@ -15,6 +15,10 @@
                 <ui:Label text="Prowadzisz cień · światło zamarło" class="mode-panel__description" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="level-info" class="level-info" picking-mode="Ignore">
+            <ui:Label name="level-name" text="Poziom" class="level-info__name" picking-mode="Ignore" />
+            <ui:Label name="level-deaths" text="Śmierci: 0" class="level-info__deaths" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="hints-director" class="hints for-director" picking-mode="Ignore">
             <ui:VisualElement class="hints__panel" picking-mode="Ignore">
                 <ui:VisualElement class="hint" picking-mode="Ignore">

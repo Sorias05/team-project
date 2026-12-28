@@ -3,7 +3,10 @@ using UnityEngine.UIElements;
 
 namespace PathOfShadows
 {
-    /// <summary>Pokazuje na ekranie aktualny tryb i podpowiedzi klawiszy dla tego trybu.</summary>
+    /// <summary>
+    /// Pokazuje na ekranie aktualny tryb, podpowiedzi klawiszy dla tego trybu,
+    /// nazwę poziomu i liczbę śmierci.
+    /// </summary>
     [RequireComponent(typeof(PanelRenderer))]
     [DisallowMultipleComponent]
     public class HudController : MonoBehaviour
@@ -14,6 +17,9 @@ namespace PathOfShadows
         [SerializeField] private GameModeManager modeManager;
 
         private PanelRenderer panelRenderer;
+        private LevelManager levelManager;
+        private CheckpointManager checkpoints;
+        private Label deathsLabel;
         private VisualElement hud;
         private int uiVersion;
 
@@ -22,6 +28,11 @@ namespace PathOfShadows
             panelRenderer = GetComponent<PanelRenderer>();
             panelRenderer.RegisterUIReloadCallback(OnUIReload);
             modeManager.ModeChanged += ShowMode;
+
+            // Wszystkie menedżery są na jednym obiekcie GameSystems.
+            levelManager = modeManager.GetComponent<LevelManager>();
+            checkpoints = modeManager.GetComponent<CheckpointManager>();
+            checkpoints.DeathCountChanged += ShowDeaths;
         }
 
         private void OnDestroy()
@@ -29,6 +40,8 @@ namespace PathOfShadows
             panelRenderer.UnregisterUIReloadCallback(OnUIReload);
             if (modeManager != null)
                 modeManager.ModeChanged -= ShowMode;
+            if (checkpoints != null)
+                checkpoints.DeathCountChanged -= ShowDeaths;
         }
 
         private void OnUIReload(PanelRenderer source, VisualElement root, int version)
@@ -39,7 +52,17 @@ namespace PathOfShadows
 
             uiVersion = version;
             hud = root.Q("hud");
+            deathsLabel = root.Q<Label>("level-deaths");
+            root.Q<Label>("level-name").text = levelManager.LevelDisplayName;
+
             ShowMode(modeManager.CurrentMode);
+            ShowDeaths(checkpoints.DeathCount);
+        }
+
+        private void ShowDeaths(int count)
+        {
+            if (deathsLabel != null)
+                deathsLabel.text = $"Śmierci: {count}";
         }
 
         // Teksty obu trybów są w pliku Hud.uxml, a klasa USS decyduje, które widać.

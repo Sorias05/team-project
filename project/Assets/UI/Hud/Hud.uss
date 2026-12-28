@@ -56,6 +56,34 @@
     color: var(--color-text-muted);
 }
 
+/* Nazwa poziomu i śmierci: prawy górny róg */
+.level-info {
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    align-items: flex-end;
+    padding: 10px 16px;
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-border);
+    border-radius: 12px;
+}
+
+.level-info__name {
+    font-size: 16px;
+    -unity-font-definition: var(--font-semibold);
+    color: var(--color-text);
+}
+
+.hud .level-info__name {
+    margin-bottom: 3px;
+}
+
+.level-info__deaths {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
 /* Podpowiedzi klawiszy: dół ekranu */
 .hints {
     position: absolute;

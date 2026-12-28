@@ -23,7 +23,7 @@ namespace PathOfShadows.Tests
         private static readonly Vector2 LitSpot = new(-4.5f, 0.01f);
 
         // Miejsce w cieniu, tuż przed drugim punktem kontrolnym.
-        private static readonly Vector2 BeforeSecondCheckpoint = new(6.8f, 0.01f);
+        private static readonly Vector2 BeforeSecondCheckpoint = new(6.5f, 0.01f);
 
         // Odcina test od prawdziwej klawiatury i myszy.
         private readonly InputTestFixture input = new();
@@ -111,7 +111,7 @@ namespace PathOfShadows.Tests
         public IEnumerator LightReturnsToPlaceFromCheckpoint()
         {
             Vector2 lampStart = lamp.position;
-            yield return Hold(0.3f, Key.D);
+            yield return Hold(0.2f, Key.D);
             Vector2 lampMoved = lamp.position;
             Assert.That(lampMoved.x, Is.GreaterThan(lampStart.x + 0.5f));
 
@@ -182,7 +182,7 @@ namespace PathOfShadows.Tests
             yield return WaitFixedSteps(2);
             Assert.That(checkpoints.Current, Is.EqualTo(first));
 
-            yield return Hold(0.4f, Key.D);
+            yield return Hold(0.2f, Key.D);
             Assert.That(checkpoints.Current, Is.EqualTo(second));
         }
 
