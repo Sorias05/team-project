@@ -16,6 +16,7 @@ namespace PathOfShadows
     public class LevelManager : MonoBehaviour
     {
         private const string MenuScenePath = "Assets/Scenes/MainMenu.unity";
+        private const string LevelPathPrefix = "Assets/Scenes/Level_";
 
         [Tooltip("Nazwa pokazywana graczowi.")]
         [SerializeField] private string levelDisplayName = "Poziom 1";
@@ -39,15 +40,19 @@ namespace PathOfShadows
         public bool IsCompleted => Result != null;
 
         /// <summary>Czy po tym poziomie jest następny.</summary>
-        public bool HasNextLevel => NextLevelIndex > 0;
+        public bool HasNextLevel => NextLevelPath != null;
 
-        // Scena spoza listy ma numer -1, więc nie ma następnego poziomu.
-        private static int NextLevelIndex
+        // Ścieżka następnej sceny z listy albo null, jeśli to nie poziom lub obecnej sceny nie ma na liście.
+        private static string NextLevelPath
         {
             get
             {
                 int index = SceneManager.GetActiveScene().buildIndex;
-                return index >= 0 && index + 1 < SceneManager.sceneCountInBuildSettings ? index + 1 : -1;
+                if (index < 0 || index + 1 >= SceneManager.sceneCountInBuildSettings)
+                    return null;
+
+                string path = SceneUtility.GetScenePathByBuildIndex(index + 1);
+                return path.StartsWith(LevelPathPrefix, StringComparison.Ordinal) ? path : null;
             }
         }
 
@@ -81,7 +86,7 @@ namespace PathOfShadows
         public void LoadNextLevel()
         {
             if (HasNextLevel)
-                fader.LoadScene(SceneUtility.GetScenePathByBuildIndex(NextLevelIndex));
+                fader.LoadScene(NextLevelPath);
             else
                 LoadMenu();
         }
