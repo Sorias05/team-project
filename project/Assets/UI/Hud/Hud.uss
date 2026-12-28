@@ -108,3 +108,57 @@
 .hud--performer .for-performer {
     display: flex;
 }
+
+/* Śmierć cienia: czerwone krawędzie ekranu i komunikat */
+.death {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    display: none;
+    background-image: url("project://database/Assets/UI/Hud/DeathVignette.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.death--visible {
+    display: flex;
+}
+
+.death__panel {
+    margin-top: 96px;
+    padding: 22px 44px 26px 44px;
+    align-items: center;
+    background-color: rgba(11, 11, 14, 0.82);
+    border-width: 1px;
+    border-color: rgba(226, 87, 76, 0.45);
+    border-radius: 16px;
+}
+
+.death__title {
+    font-size: 40px;
+    -unity-font-definition: var(--font-semibold);
+    color: var(--color-text);
+}
+
+.hud .death__description {
+    margin-top: 10px;
+    margin-bottom: 14px;
+    font-size: 16px;
+    color: #e3d9d2;
+}
+
+.death__progress {
+    width: 220px;
+    height: 4px;
+    background-color: rgba(244, 239, 230, 0.18);
+    border-radius: 2px;
+}
+
+.death__progress-fill {
+    width: 0;
+    height: 4px;
+    background-color: #6fb7ff;
+    border-radius: 2px;
+}

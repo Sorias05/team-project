@@ -53,5 +53,14 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="death" class="death" picking-mode="Ignore">
+            <ui:VisualElement class="death__panel" picking-mode="Ignore">
+                <ui:Label text="Cień wyparował" class="death__title" picking-mode="Ignore" />
+                <ui:Label text="Powrót do punktu kontrolnego…" class="death__description" picking-mode="Ignore" />
+                <ui:VisualElement class="death__progress" picking-mode="Ignore">
+                    <ui:VisualElement name="death-progress-fill" class="death__progress-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
