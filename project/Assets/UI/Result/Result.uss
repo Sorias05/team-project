@@ -78,42 +78,11 @@
     flex-direction: row;
 }
 
-.result .result__button {
+.unity-button.result__half {
     flex-grow: 1;
     flex-basis: 0;
-    min-height: 48px;
-    margin: 0;
-    padding: 0 22px;
-    font-size: 16px;
-    -unity-font-definition: var(--font-semibold);
-    color: var(--color-text);
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 1px;
-    border-color: var(--color-key-border);
-    border-radius: 10px;
 }
 
-.result .result__button--left {
+.unity-button.result__half--left {
     margin-right: 10px;
-}
-
-.result .result__button:hover {
-    background-color: #24262d;
-}
-
-.result .result__button:focus {
-    border-color: var(--color-text);
-}
-
-.result .result__button--primary {
-    flex-grow: 0;
-    flex-basis: auto;
-    margin-bottom: 10px;
-    color: #1a1408;
-    background-color: #f3c77a;
-    border-color: #f3c77a;
-}
-
-.result .result__button--primary:hover {
-    background-color: #ffe3a3;
 }

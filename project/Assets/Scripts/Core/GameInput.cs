@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -8,8 +9,12 @@ namespace PathOfShadows
     /// Jedyne miejsce, w którym gra odczytuje klawiaturę i mysz.
     /// Właściwości z końcówką „Pressed” są prawdziwe tylko w klatce wciśnięcia klawisza.
     /// </summary>
-    public static class GameInput
+    [AutoStaticsCleanup]
+    public static partial class GameInput
     {
+        /// <summary>Podczas pauzy działa tylko klawisz Esc, a reszta sterowania milczy.</summary>
+        public static bool IsPaused { get; set; }
+
         /// <summary>Tab: zmiana trybu Reżyser / Wykonawca.</summary>
         public static bool SwitchModePressed => WasPressed(Keyboard.current?.tabKey);
 
@@ -26,7 +31,7 @@ namespace PathOfShadows
         public static bool RestartPressed => WasPressed(Keyboard.current?.rKey);
 
         /// <summary>Esc: pauza.</summary>
-        public static bool PausePressed => WasPressed(Keyboard.current?.escapeKey);
+        public static bool PausePressed => IsDown(Keyboard.current?.escapeKey);
 
         /// <summary>Ruch W A S D: x to lewo / prawo, y to dół / góra, każda oś od -1 do 1.</summary>
         public static Vector2 Move
@@ -34,7 +39,7 @@ namespace PathOfShadows
             get
             {
                 Keyboard keyboard = Keyboard.current;
-                if (keyboard == null)
+                if (keyboard == null || IsPaused)
                     return Vector2.zero;
 
                 return new Vector2(
@@ -47,13 +52,16 @@ namespace PathOfShadows
         public static bool DragStarted => WasPressed(Mouse.current?.leftButton);
 
         /// <summary>Lewy przycisk myszy jest przytrzymany.</summary>
-        public static bool DragHeld => Mouse.current != null && Mouse.current.leftButton.isPressed;
+        public static bool DragHeld => !IsPaused && Mouse.current != null && Mouse.current.leftButton.isPressed;
 
         /// <summary>Pozycja kursora na ekranie w pikselach.</summary>
         public static Vector2 PointerPosition =>
             Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
 
         private static bool WasPressed(ButtonControl button) =>
+            !IsPaused && IsDown(button);
+
+        private static bool IsDown(ButtonControl button) =>
             button != null && button.wasPressedThisFrame;
 
         private static float Axis(ButtonControl negative, ButtonControl positive) =>
